@@ -1,0 +1,23 @@
+# Database SQLite & file jurnal/backup
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+backup_almizan_temp/
+
+# Rahasia sesi lokal & lingkungan Python
+.session_secret
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# File sistem Windows
+Thumbs.db
+Desktop.ini

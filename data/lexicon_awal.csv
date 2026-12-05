@@ -1,0 +1,13 @@
+entry_id,arabic_lemma,lemma_normalized,root_letters,pos_tag,layer_no,layer_code,fan_domain,priority_rank,meaning_jv,gandul_text_pegon,rumuz_code,required_context_tag
+LEX_ZAKAH_001,زكاة,زكاة,ز ك و,ISIM,3,KITAB_FAN,FIQH,1,utawi zakat / zakat,زَكَاةٌ,م,
+LEX_NISAB_001,نصاب,نصاب,ن ص ب,ISIM,3,KITAB_FAN,FIQH,1,nishab / watese bandha,نِصَابٌ,خ,
+LEX_ILAM_001,اعلم,اعلم,ع ل م,FIIL,1,LEKSIKAL,FIQH,1,weruha sira,اِعْلَمْ,ع,
+LEX_ANNA_001,أن,ان,,HARF,1,LEKSIKAL,FIQH,1,ing setuhune,أَنَّ,ح,
+LEX_AWAMIR_001,أوامر,اوامر,أ م ر,ISIM,1,LEKSIKAL,FIQH,1,pira-pira perintahe,أَوَامِرَ,م,
+LEX_ALLAH_001,الله,الله,أ ل ه,ISIM,1,LEKSIKAL,FIQH,1,Gusti Allah,اللّٰهِ,مض اليه,
+LEX_TAALA_001,تعالى,تعالي,ع ل و,FIIL,1,LEKSIKAL,FIQH,1,Maha Luhur Sapa Allah,تَعَالَى,ج,
+LEX_FARAID_001,فرائض,فرائض,ف ر ض,ISIM,3,KITAB_FAN,FIQH,1,iku pira-pira perkara fardhu,فَرَائِضُ,خ,
+LEX_NAWAFIL_001,نوافل,نوافل,ن ف ل,ISIM,3,KITAB_FAN,FIQH,1,lan pira-pira perkara sunnah,نَوَافِلُ,ت,
+LEX_FARD_001,الفرض,الفرض,ف ر ض,ISIM,3,KITAB_FAN,FIQH,1,utawi perkara fardhu,اَلْفَرْضُ,م,
+LEX_RAS_001,رأس,راس,ر أ س,ISIM,1,LEKSIKAL,FIQH,1,iku pokoke / modhale,رَأْسُ,خ,
+LEX_MAL_001,المال,المال,م و ل,ISIM,1,LEKSIKAL,FIQH,1,bandha / dagangan,اَلْمَالِ,مض اليه,

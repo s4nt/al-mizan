@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="id" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Mizan — Alfiyah Mazhab Basrah</title>
+  <style>
+    body { margin:0; padding:20px; background:#f8fafc; color:#0f172a; font-family:system-ui,sans-serif; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .top { background:#064e3b; color:#fff; padding:14px 18px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; flex-wrap:wrap; }
+    .grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .box { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:16px; }
+    h3 { margin-top:0; margin-bottom:12px; color:#064e3b; }
+    input, select, textarea { width:100%; padding:8px 10px; margin-bottom:10px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box; font-size:14px; }
+    button { background:#064e3b; color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer; font-size:13px; }
+    button:hover { background:#047857; }
+    button.alt { background:#10b981; color:#052e16; font-weight:600; }
+    button.sec { background:#e2e8f0; color:#1e293b; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+    .pegon-miring { display:block; transform:skewX(-14deg); font-size:21px; color:#064e3b; background:#ecfdf5; border:1px solid #a7f3d0; padding:10px 14px; border-radius:8px; margin:10px 0 12px; line-height:1.7; }
+    .tbl-wrap { overflow-x:auto; border:1px solid #e2e8f0; border-radius:8px; margin-top:8px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th { background:#f1f5f9; color:#334155; text-align:left; padding:8px 10px; border-bottom:1px solid #cbd5e1; white-space:nowrap; }
+    td { padding:8px 10px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+    tr:last-child td { border-bottom:none; }
+    .arab-cell { font-size:17px; font-weight:600; text-align:right; }
+    .badge-ok { background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .badge-no { background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    pre { background:#f1f5f9; padding:10px; border-radius:6px; overflow:auto; font-size:12px; max-height:260px; margin-top:8px; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div><strong>AL-MIZAN</strong> — Alfiyah Mazhab Basrah (Bait 1–1002)</div>
+      <div dir="ltr" class="btn-row" style="margin-bottom:0;">
+        <button class="alt" onclick="cekCakupan()">Cakupan Basrah</button>
+        <button onclick="buatBackup()">Backup SHA-256</button>
+      </div>
+    </div>
+    <div class="grid" dir="ltr">
+      <div class="box">
+        <h3>Analisis Teks</h3>
+        <textarea id="txtArab" rows="3" dir="rtl">اعلم أن</textarea>
+        <input id="fanDomain" value="FIQH" placeholder="fan_domain" />
+        <input id="ctxTags" placeholder="context_tags (pisah koma)" />
+        <div class="btn-row">
+          <button onclick="jalankanAnalisis()">Analisis</button>
+          <button type="button" class="sec" onclick="toggleJson()">Lihat / Sembunyikan JSON</button>
+        </div>
+        <div class="pegon-miring" id="outPegon" dir="rtl">مَعْنَى غَنْدُولْ</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Kata</th>
+                <th>Rumuz</th>
+                <th>Makna Jawa</th>
+                <th>Pegon</th>
+                <th>Lapis</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="outRows">
+              <tr><td colspan="7" style="color:#64748b; text-align:center;">Klik <strong>Analisis</strong> untuk menampilkan hasil.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre id="outJson" class="hidden"></pre>
+      </div>
+      <div class="box">
+        <h3>Kurasi Kamus 4 Lapis</h3>
+        <input id="entryId" placeholder="entry_id (mis: LEX_ZAKAH_001)" />
+        <input id="lemmaArab" placeholder="arabic_lemma" dir="rtl" />
+        <select id="layerNo">
+          <option value="1">1: LEKSIKAL</option>
+          <option value="2">2: QURANI</option>
+          <option value="3">3: KITAB_FAN</option>
+          <option value="4">4: KONTEKSTUAL</option>
+        </select>
+        <input id="meaningJv" placeholder="meaning_jv" />
+        <input id="gandulPegon" placeholder="gandul_text_pegon (tanpa [...])" dir="rtl" />
+        <input id="rumuzCode" value="م" placeholder="rumuz_code" dir="rtl" />
+        <input id="ctxTag" placeholder="required_context_tag (wajib jika Lapis 4)" />
+        <button onclick="simpanLeksikon()">Simpan</button>
+        <pre id="outCurate"></pre>
+      </div>
+    </div>
+  </div>
+  <script>
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+    }
+    function toggleJson() {
+      document.getElementById("outJson").classList.toggle("hidden");
+    }
+    async function jalankanAnalisis() {
+      const arabic_text = document.getElementById("txtArab").value;
+      const fan_domain = document.getElementById("fanDomain").value || "FIQH";
+      const context_tags = document.getElementById("ctxTags").value.split(",").map(s => s.trim()).filter(Boolean);
+      const r = await fetch("/api/analyze", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({arabic_text, fan_domain, context_tags})
+      });
+      const d = await r.json();
+      document.getElementById("outPegon").textContent = d.gandul_rendered || "";
+      document.getElementById("outJson").textContent = JSON.stringify(d, null, 2);
+
+      const tokens = d.tokens || [];
+      const tbody = document.getElementById("outRows");
+      if (!tokens.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="color:#64748b; text-align:center;">Tidak ada token.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = tokens.map((t, i) => {
+        const mapped = t.status === "MAPPED";
+        const badge = mapped
+          ? '<span class="badge-ok">MAPPED</span>'
+          : '<span class="badge-no">UNMAPPED</span>';
+        const lapis = mapped ? `L${esc(t.layer_no)} (${esc(t.layer_code)})` : "-";
+        return `<tr>
+          <td>${i + 1}</td>
+          <td class="arab-cell" dir="rtl">${esc(t.raw_token)}</td>
+          <td dir="rtl">${mapped ? esc(t.rumuz_code) : "-"}</td>
+          <td>${mapped ? esc(t.meaning_jv) : "-"}</td>
+          <td class="arab-cell" dir="rtl">${mapped ? esc(t.gandul_text_pegon) : "-"}</td>
+          <td>${lapis}</td>
+          <td>${badge}</td>
+        </tr>`;
+      }).join("");
+    }
+    async function simpanLeksikon() {
+      const layer_no = parseInt(document.getElementById("layerNo").value, 10);
+      const payload = {
+        entry_id: document.getElementById("entryId").value.trim(),
+        arabic_lemma: document.getElementById("lemmaArab").value.trim(),
+        layer_no,
+        fan_domain: document.getElementById("fanDomain").value.trim() || "FIQH",
+        meaning_jv: document.getElementById("meaningJv").value.trim(),
+        gandul_text_pegon: document.getElementById("gandulPegon").value.trim(),
+        rumuz_code: document.getElementById("rumuzCode").value.trim() || "م",
+        required_context_tag: document.getElementById("ctxTag").value.trim() || null
+      };
+      const r = await fetch("/api/lexicon", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(payload)
+      });
+      const d = await r.json();
+      document.getElementById("outCurate").textContent = JSON.stringify(d, null, 2);
+    }
+    async function cekCakupan() {
+      const r = await fetch("/api/alfiyah/coverage?mazhab=BASRAH&status=ACTIVE");
+      const d = await r.json();
+      alert(JSON.stringify(d, null, 2));
+    }
+    async function buatBackup() {
+      const r = await fetch("/api/backup", { method:"POST" });
+      const d = await r.json();
+      alert(JSON.stringify(d, null, 2));
+    }
+  </script>
+</body>
+</html>
